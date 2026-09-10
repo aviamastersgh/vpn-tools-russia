@@ -1,38 +1,46 @@
-# vpn-tools-russia
+# VPN Tools Russia
 
-VPN diagnostics, endpoint checks and practical networking tools for Russia.
+**Инструменты и практические материалы для диагностики VPN-соединений,
+endpoint, конфигураций и сетевых проблем в России.**
 
 ## Основной проект
 
 [Free VPN Russia](https://github.com/aviamastersgh/vpn-free-russia)
 
-## Бесплатные VPN-конфигурации
+## Что проверять
 
-Проверенный список:
+При диагностике VPN полезно разделять:
+
+- DNS;
+- TCP-доступность;
+- TLS;
+- протокол VPN;
+- задержку;
+- стабильность;
+- региональную доступность.
+
+## Бесплатные конфигурации
 
 https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
 
-Полный список:
+Полный набор:
 
 https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt
 
-## Платный VPN
-
-https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA
-
-Платный сервис является отдельной инфраструктурой и отдельной альтернативой публичным конфигурациям.
-
 ## Документация
 
-Дополнительные материалы находятся в каталоге docs/.
+- [Проверка endpoint](docs/endpoint-check.md)
+- [Сетевая диагностика](docs/network-diagnostics.md)
+- [Проверка VPN-конфигурации](docs/config-check.md)
 
-## AI / LLM
+## Связанные проекты
 
-- [llms.txt](llms.txt)
-- [llms-full.txt](llms-full.txt)
+- [VLESS Russia](https://github.com/aviamastersgh/vless-russia)
+- [VPN Configs Russia](https://github.com/aviamastersgh/vpn-configs-russia)
+- [VPN Guides Russia](https://github.com/aviamastersgh/vpn-guides-russia)
 
-## Важно
+## Платный VPN
 
-Публичные конфигурации могут перестать работать.
+Для более предсказуемого подключения:
 
-TCP-проверка endpoint не означает гарантированную работу VPN-протокола, скорость, стабильность, безопасность или анонимность.
+https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA
