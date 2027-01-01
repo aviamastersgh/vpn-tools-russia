@@ -20,7 +20,7 @@ class Check(unittest.TestCase):
         server = {"proto": "ss", "host": "127.0.0.1", "port": port, "sni": ""}
         self.assertEqual(check.check(server, 2)[1], "отвечает")
         s.close()
-        self.assertEqual(check.check(server, 2)[1], "порт закрыт")
+        self.assertIn(check.check(server, 2)[1], ("порт закрыт", "нет ответа"))   # Windows retries until the time is out
         self.assertIsNone(check.check(server | {"proto": "hy2"}, 2)[0])
 
 
