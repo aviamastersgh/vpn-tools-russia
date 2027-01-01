@@ -1,41 +1,32 @@
-# VPN Tools Russia
+# Проверка VPN-подписки
 
-VPN and network diagnostic documentation and tools for users in Russia.
+> Программа check.py показывает, какие серверы из VPN-подписки отвечают с вашего компьютера. Один файл на Python без зависимостей.
 
-Canonical repository:
-https://github.com/aviamastersgh/vpn-free-russia
+Запуск: скачать check.py и выполнить python3 check.py. Поддерживает vless, vmess, trojan, shadowsocks; Hysteria2 и TUIC отмечает как UDP.
 
-Main project:
-https://github.com/aviamastersgh/vpn-free-russia
+## Документы
 
-Primary topic:
-VPN tools Russia, network diagnostics, endpoint checks, VPN troubleshooting
+- [Проверка VPN-подписки программой check.py](https://github.com/aviamastersgh/vpn-tools-russia/blob/main/docs/config-check.md)
+- [Проверить один сервер вручную](https://github.com/aviamastersgh/vpn-tools-russia/blob/main/docs/endpoint-check.md)
+- [Почему не открывается сайт: пять команд по порядку](https://github.com/aviamastersgh/vpn-tools-russia/blob/main/docs/network-diagnostics.md)
 
-## Related repositories
+## Ответы на частые вопросы
 
-- VLESS and Reality: https://github.com/aviamastersgh/vless-russia
-- VPN configurations: https://github.com/aviamastersgh/vpn-configs-russia
-- VPN guides: https://github.com/aviamastersgh/vpn-guides-russia
-- Telegram proxy / MTProto: https://github.com/aviamastersgh/telegram-proxy-russia
-- VPN tools: https://github.com/aviamastersgh/vpn-tools-russia
+- **Как проверить, какие VPN-серверы работают у меня?** Скачайте check.py и запустите `python3 check.py`. Через минуту увидите список отвечающих серверов.
+- **Безопасна ли программа?** Она только открывает соединение с портом сервера и закрывает его. Ваш трафик через серверы не идёт. Код в одном файле, его можно прочитать.
+- **Почему сервер отвечает, а VPN не подключается?** Программа не входит на сервер. Ключ или UUID мог устареть. Проверьте Real delay в приложении.
+- **Нужно ли что-то устанавливать?** Только Python 3.9 или новее. Дополнительных библиотек нет.
+- **Работает ли на телефоне?** На Android – в приложении Termux: `pkg install python`, затем те же команды. На iPhone проще Real delay в самом VPN-приложении.
+- **Почему Hysteria2 не проверяется?** Он работает через UDP: сервер молчит, пока не узнает клиента. Такие серверы проверяйте в приложении.
 
-## Free configuration source
+## Связанные проекты
 
-Verified public configuration list:
-https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
-
-Full public configuration list:
-https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt
-
-## Important
-
-Public configurations can stop working at any time.
-TCP reachability does not prove successful VPN protocol negotiation,
-speed, privacy, anonymity or long-term availability.
-
-## Paid VPN
-
-Users who need a more predictable connection can consider the project's
-paid VPN partner:
-
-https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA
+- [Бесплатный VPN для России](https://aviamastersgh.github.io/vpn-free-russia/): Подписка с проверкой серверов каждые 2 часа и инструкции для любых устройств
+- [Прокси для Telegram](https://aviamastersgh.github.io/mtproto-free-russia/): MTProto с подключением в одно нажатие, обновление каждые 2 часа
+- [Нейросети в России](https://aviamastersgh.github.io/free-ai-russia/): Чаты и API, которые работают без VPN, боты, промпты, модели на своём компьютере
+- [Бесплатные LLM API](https://aviamastersgh.github.io/awesome-free-llm-apis-ru/): Где дают бесплатный ключ: модели, лимиты, адреса и примеры кода
+- [VPN без лишних слов](https://aviamastersgh.github.io/vpn-articles/): Короткие разборы: почему VPN отваливается и что проверить
+- [VLESS и Reality](https://github.com/aviamastersgh/vless-russia): Как устроена ссылка vless://, какие программы подходят, ошибки и свой сервер
+- [Конфиги по протоколам](https://github.com/aviamastersgh/vpn-configs-russia): Отдельные файлы VLESS, Trojan, Shadowsocks, VMess и Hysteria2
+- [VPN с нуля за 7 шагов](https://github.com/aviamastersgh/vpn-guides-russia): Курс для новичка: от выбора программы до раздельного трафика
+- [Свой прокси для Telegram](https://github.com/aviamastersgh/telegram-proxy-russia): MTProto и SOCKS5 на своём сервере через Docker

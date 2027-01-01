@@ -1,46 +1,127 @@
-# VPN Tools Russia
+<div align="center">
 
-**Инструменты и практические материалы для диагностики VPN-соединений,
-endpoint, конфигураций и сетевых проблем в России.**
+# Проверка VPN-подписки – какие серверы работают у вас
 
-## Основной проект
+<sub>Программа на Python без установки библиотек: проверит сотни серверов за минуту и сохранит те, что отвечают.</sub>
 
-[Free VPN Russia](https://github.com/aviamastersgh/vpn-free-russia)
+<h3><a href="#-запуск">⚡ ПРОВЕРИТЬ ПОДПИСКУ</a></h3>
+<h3><a href="docs/network-diagnostics.md">🔧 НЕ ОТКРЫВАЕТСЯ САЙТ? НАЙТИ ПРИЧИНУ</a></h3>
+<h3><a href="https://aviamastersgh.github.io/vpn-free-russia/go/tools-readme/">🚀 НУЖЕН СТАБИЛЬНЫЙ VPN БЕЗ ПРОВЕРОК?</a></h3>
 
-## Что проверять
+</div>
 
-При диагностике VPN полезно разделять:
+---
 
-- DNS;
-- TCP-доступность;
-- TLS;
-- протокол VPN;
-- задержку;
-- стабильность;
-- региональную доступность.
+## ⚡ Запуск
 
-## Бесплатные конфигурации
+**Windows PowerShell**
 
-https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/verified_configs.txt
+```powershell
+curl.exe -O https://raw.githubusercontent.com/aviamastersgh/vpn-tools-russia/main/check.py
+python check.py
+```
 
-Полный набор:
+**macOS и Linux**
 
-https://raw.githubusercontent.com/aviamastersgh/vpn-free-russia/main/all_configs.txt
+```bash
+curl -O https://raw.githubusercontent.com/aviamastersgh/vpn-tools-russia/main/check.py
+python3 check.py
+```
 
-## Документация
+Появится список самых быстрых серверов и итог:
 
-- [Проверка endpoint](docs/endpoint-check.md)
-- [Сетевая диагностика](docs/network-diagnostics.md)
-- [Проверка VPN-конфигурации](docs/config-check.md)
+```text
+    48 мс  reality   203.0.113.10:443  Германия
+    61 мс  reality   203.0.113.25:443  Нидерланды
 
-## Связанные проекты
+Итог: отвечает – 97, нет ответа – 120, порт закрыт – 47
+```
 
-- [VLESS Russia](https://github.com/aviamastersgh/vless-russia)
-- [VPN Configs Russia](https://github.com/aviamastersgh/vpn-configs-russia)
-- [VPN Guides Russia](https://github.com/aviamastersgh/vpn-guides-russia)
+Сохранить рабочие и добавить их в приложение:
 
-## Платный VPN
+```bash
+python3 check.py --save rabochie.txt
+```
 
-Для более предсказуемого подключения:
+---
 
-https://t.me/NosokVPNBot?start=partner_p1_UAkMu8Tkt2ADfJufdfA
+## 📚 Инструкции
+
+| Инструкция | Что узнаете |
+|---|---|
+| [Проверка подписки](docs/config-check.md) | Все параметры и как читать результат |
+| [Один сервер вручную](docs/endpoint-check.md) | Порт, маска Reality, выводы |
+| [Почему не открывается сайт](docs/network-diagnostics.md) | Пять команд от кабеля до блокировки |
+
+---
+
+## 🔍 Что показывает проверка
+
+| Итог | Значение |
+|---|---|
+| Отвечает | Сервер включён и доступен из вашей сети |
+| Нет ответа | Выключен или закрыт оператором |
+| Порт закрыт | Сервер жив, VPN на нём выключен |
+| Соединение оборвано | Сеть рвёт такие соединения |
+
+---
+
+## ❓ FAQ
+
+**Как проверить, какие VPN-серверы работают у меня?** Скачайте [check.py](https://raw.githubusercontent.com/aviamastersgh/vpn-tools-russia/main/check.py) и запустите `python3 check.py`. Через минуту увидите список отвечающих серверов.
+
+**Безопасна ли программа?** Она только открывает соединение с портом сервера и закрывает его. Ваш трафик через серверы не идёт. Код в одном файле, его можно прочитать.
+
+**Почему сервер отвечает, а VPN не подключается?** Программа не входит на сервер. Ключ или UUID мог устареть. Проверьте Real delay в приложении.
+
+**Нужно ли что-то устанавливать?** Только Python 3.9 или новее. Дополнительных библиотек нет.
+
+**Работает ли на телефоне?** На Android – в приложении Termux: `pkg install python`, затем те же команды. На iPhone проще Real delay в самом VPN-приложении.
+
+**Почему Hysteria2 не проверяется?** Он работает через UDP: сервер молчит, пока не узнает клиента. Такие серверы проверяйте в приложении.
+
+---
+
+<!-- network:start -->
+## 🤝 Партнёры
+
+Если оплатите по этой ссылке, проект получит процент. Цена для вас не меняется.
+
+| Партнёр | Что предлагает |
+|---|---|
+| [Носок VPN](https://aviamastersgh.github.io/vpn-free-russia/go/tools-partner/) | Платный VPN в Telegram: до 10 устройств, трафик без ограничений, отдельные режимы для YouTube и мобильного интернета |
+
+---
+
+## 🔗 Другие наши проекты
+
+| Проект | Что внутри |
+|---|---|
+| [Бесплатный VPN для России](https://github.com/aviamastersgh/vpn-free-russia) | Подписка с проверкой серверов каждые 2 часа и инструкции для любых устройств |
+| [Прокси для Telegram](https://github.com/aviamastersgh/mtproto-free-russia) | MTProto с подключением в одно нажатие, обновление каждые 2 часа |
+| [Нейросети в России](https://github.com/aviamastersgh/free-ai-russia) | Чаты и API, которые работают без VPN, боты, промпты, модели на своём компьютере |
+| [Бесплатные LLM API](https://github.com/aviamastersgh/awesome-free-llm-apis-ru) | Где дают бесплатный ключ: модели, лимиты, адреса и примеры кода |
+| [VPN без лишних слов](https://github.com/aviamastersgh/vpn-articles) | Короткие разборы: почему VPN отваливается и что проверить |
+| [VLESS и Reality](https://github.com/aviamastersgh/vless-russia) | Как устроена ссылка vless://, какие программы подходят, ошибки и свой сервер |
+| [Конфиги по протоколам](https://github.com/aviamastersgh/vpn-configs-russia) | Отдельные файлы VLESS, Trojan, Shadowsocks, VMess и Hysteria2 |
+| [VPN с нуля за 7 шагов](https://github.com/aviamastersgh/vpn-guides-russia) | Курс для новичка: от выбора программы до раздельного трафика |
+| [Свой прокси для Telegram](https://github.com/aviamastersgh/telegram-proxy-russia) | MTProto и SOCKS5 на своём сервере через Docker |
+<!-- network:end -->
+
+---
+
+## ⭐ Сохраните страницу
+
+Пригодилось – поставьте звезду: так инструкцию легче найти другим.
+
+<p align="center">
+<a href="https://github.com/aviamastersgh/vpn-tools-russia"><strong>⭐ Поставить звезду</strong></a>
+&nbsp; · &nbsp;
+<a href="https://github.com/aviamastersgh/vpn-tools-russia/discussions"><strong>Задать вопрос</strong></a>
+&nbsp; · &nbsp;
+<a href="CONTRIBUTING.md"><strong>Как помочь</strong></a>
+</p>
+
+<p align="center"><sub>Ссылка на VPN партнёрская: проект получает процент, если вы оплатите.</sub></p>
+
+<p align="center"><a href="LICENSE">MIT</a></p>
